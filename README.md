@@ -4,6 +4,8 @@ Check whether a converter keeps the values people care about. Does a SKU like `0
 
 This kit includes five tiny [CSV inputs and expected JSON files](cases/), a local comparison script and a [worked example of a missing price](report.md). All data is fictional. You can use the examples with any converter that outputs an array of objects.
 
+Working with wholesale orders? [Try a two-line check](wholesale.md) that catches the wrong sizes even when every draft totals $87.50.
+
 ## See two broken conversions
 
 [Download the full project](https://github.com/usermax83/csv-json-replay/archive/refs/heads/main.zip), extract it and open a terminal in the folder containing `replay.py`. With Python 3.10 or newer, run this command.
