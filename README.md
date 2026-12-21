@@ -2,6 +2,10 @@
 
 Check whether a converter keeps the values people care about. Does a SKU like `000042` keep its zeros? Does a product description with a line break stay in one record? Can the converter tell a blank quantity from zero?
 
+[**Compare a sample in your browser**](https://usermax83.github.io/csv-json-replay/) · No installation or account needed. Choose a case, save its CSV, run it through your converter and paste just the sample output into the checker. Select **Try a mismatch** for an instant example.
+
+The browser checks one of the five samples at a time. It uses no uploads, analytics or browser storage. Keep private data out of the checker. The browser limit is 8,192 UTF-16 code units. The Python version below handles files up to 1 MB each.
+
 This kit includes five tiny [CSV inputs and expected JSON files](cases/), a local comparison script and a [worked example of a missing price](report.md). All data is fictional. You can use the examples with any converter that outputs an array of objects.
 
 Working with wholesale orders? [Try a two-line check](wholesale.md) that catches the wrong sizes even when every draft totals $87.50.
@@ -46,7 +50,7 @@ The script reads local files only. It prints the first mismatch in each case, ig
 
 A mismatch tells you where the output differs from the text-preserving settings. Some products intentionally convert numbers or omit blanks. Confirm the expected behavior before reporting a defect.
 
-Run `python -m unittest -v` to verify the kit against Python's CSV parser and intentionally damaged test outputs. No packages, logins or service keys are needed.
+Run `python -m unittest -v` to verify the kit against Python's CSV parser and intentionally damaged test outputs. To check the browser comparison logic and confirm its fixtures match the same CSV and JSON files, run `node --test test_browser.cjs` with Node.js 22 or newer. No packages, logins or service keys are needed.
 
 ## Custom conversion checks
 

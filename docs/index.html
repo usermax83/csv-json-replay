@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>CSV → JSON Replay · Five converter checks</title>
+  <meta name="description" content="Check a CSV converter with five small examples. Compare JSON locally and find the first value that changed.">
+  <link rel="stylesheet" href="screen.css">
+  <script src="check.js" defer></script>
+  <script src="screen.js" defer></script>
+</head>
+<body>
+  <header>
+    <a href="https://github.com/usermax83/csv-json-replay" class="brand"><span aria-hidden="true">[ ]</span> Replay</a>
+    <a href="https://github.com/usermax83/csv-json-replay#compare-five-outputs-with-python">Run all five with Python ↗</a>
+  </header>
+  <main>
+    <h1>CSV <span>→</span> JSON Replay</h1>
+    <p class="lead">Does your converter keep every value? Try a sample, then compare its JSON with the expected result.</p>
+    <noscript>This checker needs JavaScript. The GitHub project also includes files you can compare by hand.</noscript>
+    <div id="choices" role="group" aria-label="Choose a sample"></div>
+    <div class="workbench">
+      <section aria-labelledby="source-title">
+        <div class="row">
+          <h2 id="source-title">Sample CSV</h2>
+          <a id="download" download>Save CSV ↓</a>
+        </div>
+        <p id="hint"></p>
+        <pre id="csv" tabindex="0" aria-label="CSV sample"></pre>
+        <p>Use UTF-8, a comma separator and the first row as headers. Keep values as text, including blanks.</p>
+        <h2>Expected JSON</h2>
+        <pre id="expected" tabindex="0" aria-label="Expected JSON"></pre>
+      </section>
+      <section aria-labelledby="target-title">
+        <div class="row">
+          <h2><label for="actual" id="target-title">Converter output</label></h2>
+          <button id="clear" type="button" class="link">Clear</button>
+        </div>
+        <p id="help">Paste only the JSON from this sample. It stays in this tab. Limit of 8,192 UTF-16 code units.</p>
+        <textarea id="actual" rows="8" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off"
+                  aria-invalid="false" aria-describedby="help" placeholder="Paste an array of JSON objects here"></textarea>
+        <div class="examples">
+          <button type="button" id="broken">Try a mismatch</button>
+          <button type="button" id="matching">Use expected JSON</button>
+        </div>
+        <button type="button" id="compare">Compare JSON <span aria-hidden="true">→</span></button>
+        <p role="status" aria-atomic="true" id="result"></p>
+      </section>
+    </div>
+    <p class="note">Row order matters. Field order and JSON spacing do not. If your converter infers numbers by design, a difference may be intentional.</p>
+  </main>
+  <footer>
+    <a href="https://github.com/usermax83/csv-json-replay/blob/main/report.md">Read a missing-price example ↗</a>
+    <a href="https://github.com/usermax83/csv-json-replay#custom-conversion-checks">Custom conversion checks ↗</a>
+    <span>Built with OpenAI Codex</span>
+  </footer>
+</body>
+</html>
