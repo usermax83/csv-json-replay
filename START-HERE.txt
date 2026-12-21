@@ -1,0 +1,38 @@
+CSV TO JSON REPLAY     /     FIVE CHECKS BEFORE RELEASE
+
+Start with lines.csv. Can your converter keep the two lines of a note
+in a single record?
+
+1. Open the cases folder. Paste the contents of lines.csv into your
+   converter or choose the file directly. Opening it in a spreadsheet
+   first can change the text.
+2. Select UTF-8, comma and first row as headers. Turn off type inference.
+   Keep empty values as empty strings.
+3. Compare the result with lines.json in a text editor. Look for one
+   record with the ID A1 and a line break inside the note. JSON displays
+   that break as \n. Two records mean the converter split the note.
+
+Repeat with the other four pairs. Match by filename. You can ignore
+indentation, spaces between JSON tokens and the order of object keys.
+The order of records and characters inside each value matters.
+
+FILE          EXPECTED RESULT
+
+quotes        One item named Tea, green. The note reads Label says
+              "fresh" with one pair of quotes around fresh.
+
+identifiers   The ID ends in 678 and contains exactly 18 digits.
+              The SKU is the six-character string 000042.
+
+empty         Row A has quantity "0" and an empty note. Row B has
+              an empty quantity and the note pending.
+
+unicode       Two rows. Hebrew and Arabic in the first, Japanese
+              and Greek in the second. Compare the actual strings.
+
+All data is fictional. This set checks the text-preserving configuration.
+Some products intentionally change types, omit blanks or rename columns.
+If your preview passes, compare the downloaded output too.
+
+For the optional Python checker and a sample report, visit
+https://github.com/usermax83/csv-json-replay

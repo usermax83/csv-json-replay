@@ -4,7 +4,11 @@ Check whether a converter keeps the values people care about. Does a SKU like `0
 
 This kit includes five tiny [CSV inputs and expected JSON files](cases/), a local comparison script and a [worked example of a missing price](report.md). All data is fictional. You can use the examples with any converter that outputs an array of objects.
 
-## Run the checks
+## Try a file without Python
+
+[Download the five checks (.zip)](https://github.com/usermax83/csv-json-replay/releases/download/v1.0.0/csv-json-five-checks.zip) and open [START-HERE.txt](START-HERE.txt). The download contains only text, CSV and JSON. Try `lines.csv` first. The converter should keep both lines of the note in one record.
+
+## Compare five outputs with Python
 
 1. Create an empty folder called `actual` next to `cases`.
 2. Convert each CSV with the first row as headers. Select comma, UTF-8 and text values. Turn off automatic type inference. Keep empty cells as empty strings.
