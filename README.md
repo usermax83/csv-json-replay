@@ -1,0 +1,32 @@
+# CSV → JSON Replay
+
+Check whether a converter keeps the values people care about. Does a SKU like `000042` keep its zeros? Does a product description with a line break stay in one record? Can the converter tell a blank quantity from zero?
+
+This kit includes five tiny [CSV inputs and expected JSON files](cases/), a local comparison script and a [worked example of a missing price](report.md). All data is fictional. You can use the examples with any converter that outputs an array of objects.
+
+## Run the checks
+
+1. Create an empty folder called `actual` next to `cases`.
+2. Convert each CSV with the first row as headers. Select comma, UTF-8 and text values. Turn off automatic type inference. Keep empty cells as empty strings.
+3. Save the five results in `actual` as `empty.json`, `identifiers.json`, `lines.json`, `quotes.json` and `unicode.json`.
+4. Run this from the project directory with Python 3.10 or newer.
+
+```sh
+python replay.py actual
+```
+
+The script reads local files only. It prints the first mismatch in each case, ignores JSON formatting and key order, and checks the order of rows. It rejects duplicate JSON keys and files over 1 MB. It checks only the five named files. Exit codes are 0 for a match, 1 for a failed case and 2 for a usage error.
+
+```text
+FAIL identifiers.json  row 1 'sku' expected '000042', got 42
+```
+
+A mismatch tells you where the output differs from the text-preserving settings. Some products intentionally convert numbers or omit blanks. Confirm the expected behavior before reporting a defect.
+
+Run `python -m unittest -v` to verify the kit against Python's CSV parser and intentionally damaged test outputs. No packages, logins or service keys are needed.
+
+## Custom conversion checks
+
+The free kit covers five common cases. For a release check tailored to one public CSV-to-JSON workflow, the **US$95 pilot** includes 12 agreed test inputs, expected results, observed differences with reproduction steps and one retest of the affected cases. Testing uses Codex and fictional data. You keep the test files for future releases.
+
+To discuss a pilot, [request a scope check](https://github.com/usermax83/csv-json-replay/issues/new?template=scope.md) with the public tool URL and the behavior you want to preserve. Issues are public. Keep client files, private links, contact information and credentials out of the thread. The inquiry carries no charge or commitment.
