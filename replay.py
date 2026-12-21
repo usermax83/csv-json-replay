@@ -31,7 +31,8 @@ def difference(expected, actual):
     if not isinstance(actual, list):
         return "expected an array of records"
     if len(expected) != len(actual):
-        return f"expected {len(expected)} rows, got {len(actual)}"
+        noun = "row" if len(expected) == 1 else "rows"
+        return f"expected {len(expected)} {noun}, got {len(actual)}"
     for row, (want, got) in enumerate(zip(expected, actual), start=1):
         if not isinstance(got, dict):
             return f"row {row} must be an object"

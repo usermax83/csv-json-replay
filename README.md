@@ -4,6 +4,27 @@ Check whether a converter keeps the values people care about. Does a SKU like `0
 
 This kit includes five tiny [CSV inputs and expected JSON files](cases/), a local comparison script and a [worked example of a missing price](report.md). All data is fictional. You can use the examples with any converter that outputs an array of objects.
 
+## See two broken conversions
+
+[Download the full project](https://github.com/usermax83/csv-json-replay/archive/refs/heads/main.zip), extract it and open a terminal in the folder containing `replay.py`. With Python 3.10 or newer, run this command.
+
+```sh
+python replay.py demo
+```
+
+The [demo outputs](demo/) contain two deliberate mistakes. The converter treated a product code as a number and split a quoted note into two records. Both files are valid JSON.
+
+```text
+PASS empty.json
+FAIL identifiers.json  row 1 'sku' expected '000042', got 42
+FAIL lines.json  expected 1 row, got 2
+PASS quotes.json
+PASS unicode.json
+3/5 cases passed
+```
+
+The demo exits with code 1 so a build can catch either change. To see all five pass, make a copy of the `demo` folder called `fixed`. In that copy, replace just `identifiers.json` and `lines.json` with the matching files from `cases/` and run `python replay.py fixed`.
+
 ## Try a file without Python
 
 [Download the five checks (.zip)](https://github.com/usermax83/csv-json-replay/releases/download/v1.0.0/csv-json-five-checks.zip) and open [START-HERE.txt](START-HERE.txt). The download contains only text, CSV and JSON. Try `lines.csv` first. The converter should keep both lines of the note in one record.
@@ -20,10 +41,6 @@ python replay.py actual
 ```
 
 The script reads local files only. It prints the first mismatch in each case, ignores JSON formatting and key order, and checks the order of rows. It rejects duplicate JSON keys and files over 1 MB. It checks only the five named files. Exit codes are 0 for a match, 1 for a failed case and 2 for a usage error.
-
-```text
-FAIL identifiers.json  row 1 'sku' expected '000042', got 42
-```
 
 A mismatch tells you where the output differs from the text-preserving settings. Some products intentionally convert numbers or omit blanks. Confirm the expected behavior before reporting a defect.
 

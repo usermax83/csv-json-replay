@@ -33,6 +33,15 @@ class ReplayTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertIn("5/5 cases passed", result.stdout)
 
+    def test_demo_matches_quick_start(self):
+        result = self.run_cli(CASES.parent / "demo")
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("3/5 cases passed", result.stdout)
+        self.assertIn("FAIL identifiers.json  row 1 'sku' expected '000042', got 42", result.stdout)
+        self.assertIn("FAIL lines.json  expected 1 row, got 2", result.stdout)
+        readme = (CASES.parent / "README.md").read_text(encoding="utf-8")
+        self.assertIn(result.stdout, readme)
+
     def test_missing_and_corrupted_results(self):
         (self.output / "lines.json").unlink()
         (self.output / "empty.json").write_text("[]")
