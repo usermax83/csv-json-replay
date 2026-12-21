@@ -6,6 +6,9 @@ const { cases, compare } = require('./docs/check.js');
 
 test('fixtures match the source files and broken examples fail', () => {
   assert.deepEqual(cases.map(c => c.id), ['identifiers', 'lines', 'empty', 'quotes', 'unicode']);
+  const pack = JSON.parse(fs.readFileSync(path.join(__dirname, 'docs', 'cases.json'), 'utf8'));
+  assert.equal(pack.format_version, 1);
+  assert.deepEqual(pack.cases, cases);
   for (const c of cases) {
     const file = ext => fs.readFileSync(path.join(__dirname, 'cases', c.id + ext), 'utf8').replace(/\r\n/g, '\n');
     assert.equal(c.csv, file('.csv'));

@@ -10,6 +10,16 @@ This kit includes five tiny [CSV inputs and expected JSON files](cases/), a loca
 
 Working with wholesale orders? [Try a two-line check](wholesale.md) that catches the wrong sizes even when every draft totals $87.50.
 
+## Get all five examples in one request
+
+[Download the JSON test cases](https://usermax83.github.io/csv-json-replay/cases.json) to check a converter in your own test suite. This static file contains only fictional examples. No API key or upload is needed.
+
+1. Read `cases` from the file. Pass each `csv` string to your converter with the settings at the top of the file.
+2. Compare the parsed result with `expected`. Keep row order and string values, including blanks. Ignore the order of object keys.
+3. Check that your comparison rejects `broken`. This deliberately incorrect result shows what the test catches. For instance, the first case turns the string `"000042"` into the number `42`.
+
+For repeatable builds, [save a copy](docs/cases.json) in your project. The file uses format version 1.
+
 ## See two broken conversions
 
 [Download the full project](https://github.com/usermax83/csv-json-replay/archive/refs/heads/main.zip), extract it and open a terminal in the folder containing `replay.py`. With Python 3.10 or newer, run this command.
