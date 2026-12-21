@@ -50,4 +50,6 @@ Run `python -m unittest -v` to verify the kit against Python's CSV parser and in
 
 The free kit covers five common cases. For a release check tailored to one public CSV-to-JSON workflow, the **US$95 pilot** includes 12 agreed test inputs, expected results, observed differences with reproduction steps and one retest of the affected cases. Testing uses Codex and fictional data. You keep the test files for future releases.
 
-To discuss a pilot, [request a scope check](https://github.com/usermax83/csv-json-replay/issues/new?template=scope.md) with the public tool URL and the behavior you want to preserve. Issues are public. Keep client files, private links, contact information and credentials out of the thread. The inquiry carries no charge or commitment.
+[**Request a release check**](https://docs.google.com/forms/d/e/1FAIpQLSdBUMhstVC1gKmJUP10W-483tx7zSbwtMHOUyTbP5qHOlCodg/viewform) through our short Google Form. Enter your reply address and the public converter URL. We’ll email you the proposed checks so you can decide whether to proceed. The inquiry is free. We use Codex to review requests and reply. Your answers stay out of public GitHub issues.
+
+Prefer a [public discussion on GitHub](https://github.com/usermax83/csv-json-replay/issues/new?template=scope.md)? Share just the public tool URL and the behavior you want to preserve. Keep contact details out of public threads. For either route, leave out customer files, private links, credentials and payment information.
