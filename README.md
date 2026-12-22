@@ -10,6 +10,8 @@ This kit includes five tiny [CSV inputs and expected JSON files](cases/), a loca
 
 Working with wholesale orders? [Try a two-line check](wholesale.md) that catches the wrong sizes even when every draft totals $87.50.
 
+Starting with a scanned table? [Compare six product rows at five resolutions](ocr/). One OCR run kept the total quantity of 500 while changing every item code.
+
 ## Get all five examples in one request
 
 [Download the JSON test cases](https://usermax83.github.io/csv-json-replay/cases.json) to check a converter in your own test suite. This static file contains only fictional examples. No API key or upload is needed.
