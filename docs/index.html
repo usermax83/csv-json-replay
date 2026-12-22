@@ -47,19 +47,19 @@
         </div>
         <button type="button" id="compare">Compare JSON <span aria-hidden="true">→</span></button>
         <p role="status" aria-atomic="true" id="result"></p>
+        <aside aria-labelledby="custom-title">
+          <h2 id="custom-title">What could your converter miss?</h2>
+          <p>For US$95, we test 12 CSV examples you approve. You get the files, expected JSON, steps to reproduce any differences and one retest.</p>
+          <a href="https://docs.google.com/forms/d/e/1FAIpQLSdBUMhstVC1gKmJUP10W-483tx7zSbwtMHOUyTbP5qHOlCodg/viewform" rel="noreferrer">Ask for a CSV test plan on Google Forms ↗</a>
+          <p>Send your public converter URL and reply email. We’ll propose the checks before you decide. Asking is free. We use Codex for testing and replies. Your JSON stays here.</p>
+          <a href="https://github.com/usermax83/csv-json-replay/blob/main/report.md" rel="noreferrer">Sample report · How a second price erased the first ↗</a>
+        </aside>
       </section>
     </div>
     <p class="note">Row order matters. Field order and JSON spacing do not. If your converter infers numbers by design, a difference may be intentional.</p>
     <p class="note">Did your CSV come from a scan? <a href="https://github.com/usermax83/csv-json-replay/tree/main/ocr" rel="noreferrer">See how OCR kept the total but changed all six product codes ↗</a></p>
-    <aside class="note" aria-labelledby="custom-title">
-      <h2 id="custom-title">Need test cases for your converter?</h2>
-      <p>For US$95, you get 12 agreed CSV examples, expected JSON, a report with steps to reproduce any differences and one retest.</p>
-      <a href="https://docs.google.com/forms/d/e/1FAIpQLSdBUMhstVC1gKmJUP10W-483tx7zSbwtMHOUyTbP5qHOlCodg/viewform" rel="noreferrer">Ask about a CSV check on Google Forms ↗</a>
-      <p>Share your public converter URL and reply email. We use Codex for testing and replies. Asking is free, and the link sends no JSON.</p>
-    </aside>
   </main>
   <footer>
-    <a href="https://github.com/usermax83/csv-json-replay/blob/main/report.md">Read a missing-price example ↗</a>
     <a href="https://github.com/usermax83/csv-json-replay#custom-conversion-checks">Custom conversion checks ↗</a>
     <span>Built with OpenAI Codex</span>
   </footer>
