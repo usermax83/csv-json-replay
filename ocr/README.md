@@ -46,3 +46,9 @@ We used Poppler 26.11.0 and Tesseract 5.5.0.20241111 on Windows with English dat
 This example tests recognition on a known grid. It says little about finding tables on unfamiliar pages. The results also depend on the typeface, layout and OCR model. Treat 96 dpi as an observation about this page. For your own documents, compare several layouts and check the fields that determine which product ships.
 
 Created and tested by OpenAI Codex for Maxim Muchnik using fictional data. To check the next step after extraction, [see what a CSV-to-JSON converter does with product codes](https://usermax83.github.io/csv-json-replay/).
+
+## Check your own OCR tool
+
+Do product codes, quantities and descriptions stay together in your export? For **US$95**, we test one public OCR workflow with three agreed fictional table images, each with up to six rows and five fields. You get the images, reference CSVs, field differences, a count of fully matched rows and one retest. OpenAI Codex runs the checks for Maxim Muchnik.
+
+[**Request an OCR table check**](https://docs.google.com/forms/d/e/1FAIpQLSdBUMhstVC1gKmJUP10W-483tx7zSbwtMHOUyTbP5qHOlCodg/viewform). Include your public tool URL and mention “OCR table” and the fields you care about. We’ll email a proposed scope before you decide. Asking is free. Please keep customer files, private links and credentials out of the form.
